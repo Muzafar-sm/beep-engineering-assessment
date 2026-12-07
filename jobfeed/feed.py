@@ -55,11 +55,12 @@ def search(jobs, city=None, role_contains=None, fresher_only=True):
     out = []
     for j in jobs:
         if fresher_only:
-            if j.get("experience") is None or not is_fresher(j):
+            exp = j.get("experience")
+            if not isinstance(exp, str) or not is_fresher(j):
                 continue
         if city_norm is not None:
             job_city = j.get("city")
-            if job_city is None or normalize_city(job_city) != city_norm:
+            if not isinstance(job_city, str) or normalize_city(job_city) != city_norm:
                 continue
         if role_filter is not None:
             title = j.get("title")
